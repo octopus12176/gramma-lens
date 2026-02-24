@@ -12,9 +12,12 @@ cd frontend && npm install && npm run dev  # localhost:5173
 
 ## 重要ルール
 
-- **型同期**: `frontend/src/types/api.ts` ↔ `backend/.../ApiDtos.kt`
-- **XSS対策**: `innerHTML` 前に必ず `escapeHtml()` を使用
-- **ビルド**: `gradle build` / `npm run build` で型チェック実行
+- **環境変数**: 開発開始前に `export OPENAI_API_KEY="sk-..."` を設定
+- **言語統一**: コードコメント、コミットメッセージ、ドキュメントは**日本語**で統一
+- **型同期**: `frontend/src/types/api.ts` ↔ `backend/.../ApiDtos.kt` は完全同期
+- **コミット前チェック**: 必ず `gradle build && npm run build` を実行して型チェック
+- **XSS対策**: `innerHTML` 前に必ず `escapeHtml()` を使用（詳細は [`frontend.md`](./.claude/rules/frontend.md)）
+- **セキュリティ・CORS**: 本番環境では必ず [`security.md`](./.claude/rules/security.md) のチェックリストを確認
 
 ## ドキュメント
 
