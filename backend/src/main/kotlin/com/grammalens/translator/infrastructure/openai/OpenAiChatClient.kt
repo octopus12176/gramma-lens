@@ -13,10 +13,20 @@ import io.ktor.http.HttpHeaders
 import io.ktor.http.contentType
 import io.ktor.http.isSuccess
 
+/**
+ * OpenAI Chat Completions APIとの通信を担当するクライアント
+ * HTTP通信の責務に特化し、エラーハンドリングとレスポンスパースを行う
+ */
 class OpenAiChatClient(
     private val httpClient: HttpClient
 ) {
-    // OpenAI APIとのHTTP通信責務だけを担当する。
+    /**
+     * OpenAI Chat Completions APIにリクエストを送信する
+     * @param apiKey OpenAI APIキー
+     * @param request Chat Completions リクエスト
+     * @return APIレスポンス
+     * @throws IllegalStateException タイムアウト、接続エラー、またはAPIエラーが発生した場合
+     */
     suspend fun createChatCompletion(
         apiKey: String,
         request: OpenAiChatRequest

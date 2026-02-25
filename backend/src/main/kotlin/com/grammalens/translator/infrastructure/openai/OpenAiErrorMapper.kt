@@ -1,6 +1,16 @@
 package com.grammalens.translator.infrastructure.openai
 
+/**
+ * OpenAI APIのエラーレスポンスをユーザーフレンドリーなメッセージに変換するマッパー
+ * HTTPステータスコードとエラーボディを分析し、適切なエラーメッセージを返す
+ */
 object OpenAiErrorMapper {
+    /**
+     * OpenAI APIのエラーをユーザー向けメッセージに変換する
+     * @param statusCode HTTPステータスコード
+     * @param rawBody APIレスポンスのボディ
+     * @return ユーザーに表示するエラーメッセージ（日本語）
+     */
     fun toUserMessage(statusCode: Int, rawBody: String): String {
         val body = rawBody.lowercase()
         if (body.contains("insufficient_quota")) {

@@ -4,17 +4,32 @@ import com.grammalens.translator.infrastructure.openai.dto.OpenAiChatResponse
 import com.grammalens.translator.infrastructure.openai.dto.StructuredTranslationPayload
 import kotlinx.serialization.json.Json
 
+/**
+ * OpenAI Chat APIのレスポンスをパースし、構造化ペイロードに変換するパーサー
+ * JSON形式の検証とデシリアライゼーションを担当
+ */
 class OpenAiResponseParser {
+    // 未知のフィールドを無視するJSONデコーダーを作成
     private val json = Json {
         ignoreUnknownKeys = true
     }
 
-    // 長さ制限で打ち切られたかを判定し、上位サービスの再試行判断に使う。
+    /**
+     * APIレスポンスが長さ制限で途中切れになったかを判定する
+     * @param response APIレスポンス
+     * @return finishReasonが"length"の場合true
+     */
     fun hasLengthFinishReason(response: OpenAiChatResponse): Boolean {
         return response.choices.firstOrNull()?.finishReason == "length"
     }
 
-    // モデル応答を厳密JSONとして読み取り、構造化ペイロードへ変換する。
+    /**
+     * OpenAIのレスポンスをパースし、構造化翻訳ペイロードに変換する
+     * モデルからのJSON応答を抽出し、デシリアライゼーションを実施
+     * @param response OpenAI APIレスポンス
+     * @return パースされた構造化ペイロード
+     * @throws IllegalStateException レスポンスが空またはJSON形式が無効な場合
+     */
     fun parse(response: OpenAiChatResponse): StructuredTranslationPayload {
         val rawContent = response.choices.firstOrNull()?.message?.content
             ?: throw IllegalStateException("OpenAI の応答が空です。")
